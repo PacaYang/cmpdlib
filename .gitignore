@@ -1,0 +1,61 @@
+# Vendor source data: multi-GB and vendor-licensed, never commit
+/Enamine_*.sdf
+/mcule_*.smi.gz
+/Molport_Screening_Compound_Database/
+*.sdf
+*.sdf.gz
+*.smi
+*.smi.gz
+*.xlsx
+*.zip
+
+# Pipeline state and outputs (rebuilt by `python -m vendorlib run`)
+/work/
+/output/
+/uploads/
+/config/backups/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.npy
+*.parquet
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Frontend (rebuilt with `npm run build`)
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+npm-debug.log*
+.vite/
+
+# Playwright
+test-results/
+playwright-report/
+
+# Local tool and editor settings
+.claude/settings.local.json
+.serena/
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*~

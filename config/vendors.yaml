@@ -1,0 +1,45 @@
+# Vendor library pipeline configuration.
+# Paths are relative to data_root unless absolute. Edit by hand or through the API
+# (PUT /api/v1/vendors/{name}); the API rewrites this file, so comments may be lost.
+data_root: /home/pacayang/Documents/Science/libDec2026
+work_dir: work
+output_dir: output
+filters_csv: filter.csv
+salts_file: null          # optional extra salt SMARTS (RDKit Salts.txt format), appended to RDKit defaults
+
+vendors:
+  - name: Enamine
+    format: sdf
+    files:
+      - Enamine_screening_collection_202610.sdf
+  - name: Molport
+    format: table
+    files:
+      - "Molport_Screening_Compound_Database/Screening Compounds/SMILES/iissc_smiles-*.txt.gz"
+    delimiter: "\t"
+    header: true
+    smiles_column: SMILES
+  - name: Mcule
+    format: table
+    files:
+      - mcule_purchasable_in_stock_260927.smi.gz
+    delimiter: "\t"
+    header: false
+    smiles_column: 0
+
+pipeline:
+  similarity_cutoff: 0.8
+  fp_radius: 2
+  fp_bits: 4096
+  workers: 14
+  row_block: 8192
+  col_block: 65536
+  pair_budget: 3000000000
+
+api:
+  host: 127.0.0.1
+  port: 8000
+  cors_origins:
+    - http://localhost:5173
+    - http://127.0.0.1:5173
+    - http://localhost:3000
